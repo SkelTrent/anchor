@@ -5078,9 +5078,11 @@ ${MOUNDS.map(([x, z, h, rx, rz, a]) => `      d = p - vec2(${x.toFixed(3)}, ${z.
 })();
 </script>
 <script>
-/* ---------- the quote form. For now a shell: it checks what's been filled in and points out anything missing, but sends
-   nothing until it is connected to an inbox ---------- */
+/* ---------- the quote form: it checks what's been filled in, points out anything missing, then sends the request to the
+   inbox through Web3Forms, with a ticket number. KEY is the form's access key, which is meant to be public; while it is
+   empty the form sends nothing and says so ---------- */
 (() => {
+  const KEY = '';
   const f = document.getElementById('qform'); if (!f) return;
   const $ = id => document.getElementById(id), status = $('q-status'), name = $('q-name'), phone = $('q-phone'), email = $('q-email');
   const bad = (el, id, msg) => { el.setAttribute('aria-invalid', 'true'); if (id) $(id).textContent = msg; };
@@ -5106,8 +5108,34 @@ ${MOUNDS.map(([x, z, h, rx, rz, a]) => `      d = p - vec2(${x.toFixed(3)}, ${z.
     if (!emailOk()) { bad(email, 'q-email-e', "That email address doesn't look right."); wrong.push(email); }
     if (wrong.length) { wrong[0].focus(); return; }
     if ($('q-site').value) return;                      /* only a bot fills in the hidden field */
-    status.textContent = "Thanks! This form isn't connected to an inbox yet, so nothing was sent.";
+    if (!KEY) { status.textContent = "Thanks! This form isn't connected to an inbox yet, so nothing was sent."; return; }
+    send(ph, em);
   });
+  /* the ticket number: the date, then four characters that can't be mistaken for one another */
+  const ticketNo = () => {
+    const d = new Date(), two = n => String(n).padStart(2, '0'), abc = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+    return 'AW-' + two(d.getFullYear() % 100) + two(d.getMonth() + 1) + two(d.getDate()) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => abc[b % abc.length]).join('');
+  };
+  const btn = f.querySelector('.send'), label = btn.textContent; let busy = false, ticket = '';
+  async function send(ph, em) {
+    if (busy) return;
+    busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…'; status.textContent = 'Sending your request…';
+    ticket = ticket || ticketNo();                      /* a retry keeps its number */
+    const who = name.value.trim(), picked = f.querySelector('[name=service]:checked'), service = picked ? picked.value : 'Not chosen';
+    const body = { access_key: KEY, subject: `Quote request ${ticket}: ${service}, ${who}`, from_name: 'Anchor WebCo website',
+      Ticket: ticket, name: who, Phone: ph || 'Not given', Town: $('q-town').value.trim() || 'Not given', Service: service, Details: $('q-details').value.trim() || 'None' };
+    if (em) body.email = em; else body.Email = 'Not given';
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: stop.signal });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === false) throw new Error(out.message || res.status);
+      f.reset(); status.textContent = `Thanks! Your request was sent. Your ticket number is ${ticket}.`; ticket = '';
+    } catch (err) {
+      console.warn('Quote request not sent:', err);
+      status.textContent = "Sorry, your request may not have gone through. Everything you typed is still here, so please try again in a minute.";
+    } finally { clearTimeout(timer); busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = label; }
+  }
 })();
 </script>
 </body>
