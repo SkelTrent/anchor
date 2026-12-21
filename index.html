@@ -416,7 +416,7 @@ html.flat.menu-open{overflow:hidden}
           <li><button type="button" role="switch" aria-checked="false" data-k="hc">High contrast<span class="sw" aria-hidden="true"></span></button></li>
         </ul>
       </section>
-      <p id="privacy">Privacy: no cookies, no tracking.</p>
+      <p id="privacy">Privacy: no cookies, no tracking. Quote requests are sent to us by email through Web3Forms.</p>
     </div>
   </div>
 </div>
@@ -5088,7 +5088,7 @@ ${MOUNDS.map(([x, z, h, rx, rz, a]) => `      d = p - vec2(${x.toFixed(3)}, ${z.
    inbox through Web3Forms, with a ticket number. KEY is the form's access key, which is meant to be public; while it is
    empty the form sends nothing and says so ---------- */
 (() => {
-  const KEY = '';
+  const KEY = 'b6cdb294-2a3b-4de0-ab14-4ccb17e7fb0a';
   const f = document.getElementById('qform'); if (!f) return;
   const $ = id => document.getElementById(id), status = $('q-status'), name = $('q-name'), phone = $('q-phone'), email = $('q-email');
   const bad = (el, id, msg) => { el.setAttribute('aria-invalid', 'true'); if (id) $(id).textContent = msg; };
