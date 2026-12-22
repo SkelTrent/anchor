@@ -99,8 +99,9 @@ main{position:fixed;inset:0;z-index:1}
 .card li{display:flex;align-items:flex-start;gap:16px;padding:12px 0;border-bottom:1px solid rgba(233,239,244,.15);font-size:calc(14px * var(--ts));line-height:1.5;color:#e4ebf1;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .card li::before{content:"";flex:none;width:16px;height:1px;margin-top:.75em;background:#8fa6b9}
 .card li .price{flex:none;margin-left:auto;font-weight:600;color:#fff;white-space:nowrap}
+.card li .price small{text-align:right;font-weight:400}
 .card li small{display:block;font-size:.86em;color:#c6d3de}
-.card .pay{margin:0 0 16px;font-size:calc(14px * var(--ts));line-height:1.5;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.card .pay{margin:0;font-size:calc(14px * var(--ts));line-height:1.5;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .card .note{margin:0;font-size:calc(12px * var(--ts));font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 @media (max-aspect-ratio:17/20){
   .stage{align-items:flex-end;justify-content:center;padding:calc(var(--barH) + env(safe-area-inset-top) + 16px) max(22px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
@@ -111,6 +112,7 @@ main{position:fixed;inset:0;z-index:1}
   .card .lead{margin-bottom:16px;font-size:calc(14px * var(--ts));line-height:1.65}
   .card ul{margin-bottom:18px}
   .card li{padding:9px 0;font-size:calc(13px * var(--ts))}
+  :root:not(.flat) .card .pay{padding-right:104px}   /* clear of the up and down buttons */
 }
 /* ---------- reviews: a stop of its own after the services, three cards waiting for the first customers' words ---------- */
 .card ul.revs{display:grid;gap:12px;border:0;margin-bottom:22px}
@@ -439,12 +441,11 @@ html.flat.menu-open{overflow:hidden}
         <ul>
           <li><span>New websites and redesigns<small>Up to 5 pages</small></span> <b class="price">from $1,000</b></li>
           <li><span>Online stores</span> <b class="price">by quote</b></li>
-          <li><span>Hosting and monthly upkeep</span> <b class="price">by quote</b></li>
+          <li><span>Hosting and ongoing maintenance<small>We look after it for you</small></span> <b class="price">$25 to $50<small>a month</small></b></li>
           <li><span>Domain, email and Google Business Profile</span> <b class="price">by quote</b></li>
           <li><span>Showing up in search</span> <b class="price">by quote</b></li>
         </ul>
-        <p class="pay">Projects are paid in two parts: 50% upfront, 50% when it's done.</p>
-        <p class="note">Free quote</p>
+        <p class="pay">Projects: 50% upfront, 50% when it's done.</p>
       </div></div></div>
     </article>
     <article class="stop" id="apps">
@@ -457,7 +458,6 @@ html.flat.menu-open{overflow:hidden}
           <li>Booking and ordering</li>
           <li>Tools for your team</li>
         </ul>
-        <p class="note">Free quote</p>
       </div></div></div>
     </article>
   </section>
