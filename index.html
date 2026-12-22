@@ -101,7 +101,17 @@ main{position:fixed;inset:0;z-index:1}
 .card li .price{flex:none;margin-left:auto;font-weight:600;color:#fff;white-space:nowrap}
 .card li .price small{text-align:right;font-weight:400}
 .card li small{display:block;font-size:.86em;color:#c6d3de}
-.card .pay{margin:0;font-size:calc(14px * var(--ts));line-height:1.5;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+/* pricing: the price list, then how a project is paid, as a line with the two payments in gold */
+.card .how{margin:0 0 14px;font-size:calc(14px * var(--ts));font-weight:600;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.card ol.line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(70px * var(--ts)),1fr));row-gap:14px}
+.card ol.line li{display:block;position:relative;padding:22px 8px 0 0;border:0;font-size:calc(12.5px * var(--ts));line-height:1.35}
+.card ol.line li::before{position:absolute;left:0;top:5px;width:100%;height:1px;margin:0;background:rgba(233,239,244,.35)}
+.card ol.line li:last-child::before{width:11px}
+.card ol.line li::after{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:#8fa6b9}
+.card ol.line li.due::after{background:#d2a85e;box-shadow:0 0 0 4px rgba(210,168,94,.25)}
+.card ol.line b{display:block;font-weight:600;color:#fff}
+.card ol.line .due b{color:#e6c17c}
+.card ol.line small{margin-top:3px}
 .card .note{margin:0;font-size:calc(12px * var(--ts));font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 @media (max-aspect-ratio:17/20){
   .stage{align-items:flex-end;justify-content:center;padding:calc(var(--barH) + env(safe-area-inset-top) + 16px) max(22px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
@@ -112,9 +122,10 @@ main{position:fixed;inset:0;z-index:1}
   .card .lead{margin-bottom:16px;font-size:calc(14px * var(--ts));line-height:1.65}
   .card ul{margin-bottom:18px}
   .card li{padding:9px 0;font-size:calc(13px * var(--ts))}
-  :root:not(.flat) .card .pay{padding-right:104px}   /* clear of the up and down buttons */
+  :root:not(.flat) .card.prices{padding-bottom:52px}   /* clear of the up and down buttons */
+  .card.prices ul{margin-bottom:14px}
 }
-/* ---------- reviews: a stop of its own after the services, three cards waiting for the first customers' words ---------- */
+/* ---------- reviews: a stop of its own after the portfolio, three cards waiting for the first customers' words ---------- */
 .card ul.revs{display:grid;gap:12px;border:0;margin-bottom:22px}
 .card ul.revs li{display:grid;gap:9px;padding:16px 18px;border:1px solid rgba(233,239,244,.16);border-radius:12px;background:rgba(3,10,19,.28)}
 .card ul.revs li::before{display:none}
@@ -238,7 +249,7 @@ html.flat.menu-open{overflow:hidden}
 #pages a:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
 .menu-open #pages a{transform:none}
 .menu-open #pages li:nth-child(1) a{transition-delay:.12s}.menu-open #pages li:nth-child(2) a{transition-delay:.16s}.menu-open #pages li:nth-child(3) a{transition-delay:.2s}
-.menu-open #pages li:nth-child(4) a{transition-delay:.24s}.menu-open #pages li:nth-child(5) a{transition-delay:.28s}
+.menu-open #pages li:nth-child(4) a{transition-delay:.24s}.menu-open #pages li:nth-child(5) a{transition-delay:.28s}.menu-open #pages li:nth-child(6) a{transition-delay:.32s}
 #harpoon{position:absolute;left:0;top:0;width:calc(clamp(150px,17vw,236px) - 14px);opacity:0;transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .35s ease .3s;pointer-events:none}
 .menu-open #harpoon{opacity:1}
 #harpoon .hpi.go{animation:lunge .6s cubic-bezier(.3,.6,.25,1)}
@@ -403,8 +414,9 @@ html.flat.menu-open{overflow:hidden}
       <ul id="pages">
         <li><a href="#home" aria-current="page">Home</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#pricing">Pricing</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#reviews">Reviews</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -439,13 +451,12 @@ html.flat.menu-open{overflow:hidden}
         <h3>Websites and web services</h3>
         <p class="lead">We build websites for local businesses, then keep them running and help people find you online.</p>
         <ul>
-          <li><span>New websites and redesigns<small>Up to 5 pages</small></span> <b class="price">from $1,000</b></li>
-          <li><span>Online stores</span> <b class="price">by quote</b></li>
-          <li><span>Hosting and ongoing maintenance<small>We look after it for you</small></span> <b class="price">$25 to $50<small>a month</small></b></li>
-          <li><span>Domain, email and Google Business Profile</span> <b class="price">by quote</b></li>
-          <li><span>Showing up in search</span> <b class="price">by quote</b></li>
+          <li>New websites and redesigns</li>
+          <li>Online stores</li>
+          <li>Hosting and ongoing maintenance</li>
+          <li>Domain, email and Google Business Profile</li>
+          <li>Showing up in search</li>
         </ul>
-        <p class="pay">Projects: 50% upfront, 50% when it's done.</p>
       </div></div></div>
     </article>
     <article class="stop" id="apps">
@@ -461,18 +472,26 @@ html.flat.menu-open{overflow:hidden}
       </div></div></div>
     </article>
   </section>
-  <section id="reviews" class="stops" aria-labelledby="reviews-h">
-    <h2 id="reviews-h" class="sr">Reviews</h2>
-    <article class="stop" id="reviews-stop" data-name="Reviews">
-      <div class="stage"><div class="card rev"><div class="sc">
-        <p class="eyebrow" aria-hidden="true"><b>03</b><i></i>Reviews</p>
-        <h3>What customers say</h3>
-        <p class="note soon">Coming soon</p>
-        <ul class="revs">
-          <li><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">Review 1: coming soon</span><i aria-hidden="true"></i><i aria-hidden="true"></i><b aria-hidden="true"></b></li>
-          <li><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">Review 2: coming soon</span><i aria-hidden="true"></i><i aria-hidden="true"></i><b aria-hidden="true"></b></li>
-          <li><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">Review 3: coming soon</span><i aria-hidden="true"></i><i aria-hidden="true"></i><b aria-hidden="true"></b></li>
+  <section id="pricing" class="stops" aria-labelledby="pricing-h">
+    <h2 id="pricing-h" class="sr">Pricing</h2>
+    <article class="stop" id="pricing-stop" data-name="Pricing">
+      <div class="stage"><div class="card prices"><div class="sc">
+        <p class="eyebrow" aria-hidden="true"><b>03</b><i></i>Pricing</p>
+        <h3>What it costs</h3>
+        <ul>
+          <li><span>New websites and redesigns<small>Up to 5 pages</small></span> <b class="price">from $1,000</b></li>
+          <li><span>Hosting and ongoing maintenance<small>We look after it for you</small></span> <b class="price">$25 to $50<small>a month</small></b></li>
+          <li><span>Online stores</span> <b class="price">by quote</b></li>
+          <li><span>Apps</span> <b class="price">by quote</b></li>
+          <li><span>Domain, email, Google profile and search</span> <b class="price">by quote</b></li>
         </ul>
+        <p class="how">How a project is paid</p>
+        <ol class="line">
+          <li><b>Free quote</b><small>We agree on the price</small></li>
+          <li class="due"><b>50% upfront</b><small>We start building</small></li>
+          <li><b>Your review</b><small>You look it over</small></li>
+          <li class="due"><b>50% at the end</b><small>When it's done</small></li>
+        </ol>
       </div></div></div>
     </article>
   </section>
@@ -483,6 +502,21 @@ html.flat.menu-open{overflow:hidden}
         <h3>Marlowby</h3>
         <p class="lead">A website for a monthly box of goods from small makers in a different U.S. city each month.</p>
         <p class="note flatlink"><a href="https://skeltrent.github.io/BPA-Submission/" target="_blank" rel="noopener">Visit the site<span class="sr"> (opens in a new tab)</span></a></p>
+      </div></div></div>
+    </article>
+  </section>
+  <section id="reviews" class="stops" aria-labelledby="reviews-h">
+    <h2 id="reviews-h" class="sr">Reviews</h2>
+    <article class="stop" id="reviews-stop" data-name="Reviews">
+      <div class="stage"><div class="card rev"><div class="sc">
+        <p class="eyebrow" aria-hidden="true"><b>05</b><i></i>Reviews</p>
+        <h3>What customers say</h3>
+        <p class="note soon">Coming soon</p>
+        <ul class="revs">
+          <li><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">Review 1: coming soon</span><i aria-hidden="true"></i><i aria-hidden="true"></i><b aria-hidden="true"></b></li>
+          <li><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">Review 2: coming soon</span><i aria-hidden="true"></i><i aria-hidden="true"></i><b aria-hidden="true"></b></li>
+          <li><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">Review 3: coming soon</span><i aria-hidden="true"></i><i aria-hidden="true"></i><b aria-hidden="true"></b></li>
+        </ul>
       </div></div></div>
     </article>
   </section>
@@ -3010,7 +3044,7 @@ ${MOUNDS.map(([x, z, h, rx, rz, a]) => `      d = p - vec2(${x.toFixed(3)}, ${z.
       instanced(urGeo, urMat, urs);
     }
     /* ======================= THE PORTFOLIO =======================
-       The stop after the reviews. A yellowtail turns up beside the camera and swims off low through the reef; the camera
+       The stop after the pricing. A yellowtail turns up beside the camera and swims off low through the reef; the camera
        follows it between the coral heads into a sandy hollow behind them, where one screen floats in the water in front
        of you, glowing softly and bobbing in the swell, with a site we made on it: Marlowby. A link laid over the screen
        (and a button below it) opens the real site. A drag lets you look around; let go and the view settles back. */
@@ -4568,13 +4602,13 @@ ${MOUNDS.map(([x, z, h, rx, rz, a]) => `      d = p - vec2(${x.toFixed(3)}, ${z.
   addEventListener('pointerdown', () => { kb = false; }, true);
   btn.addEventListener('click', () => setOpen(!open, kb));
   /* Home goes back up to the logo; Services goes down to the first card; Get a quote and Contact go up to the boat and
-     its quote form; Reviews and Portfolio (the floating screens behind the reef) go to their stops */
+     its quote form; Pricing, Portfolio (the floating screens behind the reef) and Reviews go to their stops */
   const go = id => {
     setOpen(false);
     if (A11Y.flat) {                                     /* the simple view: an ordinary page, so it scrolls there */
       const how = A11Y.rm ? 'auto' : 'smooth';
       if (id === '#home') scrollTo({ top: 0, behavior: how });
-      else if (id === '#services' || id === '#reviews') document.getElementById(id.slice(1)).scrollIntoView({ behavior: how, block: 'start' });
+      else if (id === '#services' || id === '#pricing' || id === '#reviews') document.getElementById(id.slice(1)).scrollIntoView({ behavior: how, block: 'start' });
       else if (id === '#portfolio') document.getElementById('demos').scrollIntoView({ behavior: how, block: 'start' });
       else if (id === '#quote' || id === '#contact') {
         document.getElementById('get-quote').scrollIntoView({ behavior: how, block: 'start' });
@@ -4585,9 +4619,10 @@ ${MOUNDS.map(([x, z, h, rx, rz, a]) => `      d = p - vec2(${x.toFixed(3)}, ${z.
     const d = window.__dive; if (!d) return;
     if (id === '#home') d.go(0);
     else if (id === '#services') d.go(1);
-    else if (id === '#reviews') d.go(3);
+    else if (id === '#pricing') d.go(3);
     else if (id === '#portfolio') d.go(4);
-    else if (id === '#quote' || id === '#contact') d.go(6);
+    else if (id === '#reviews') d.go(5);
+    else if (id === '#quote' || id === '#contact') d.go(7);
   };
   for (const a of links) {
     a.addEventListener('pointerenter', () => aim(a, true));
@@ -4660,17 +4695,17 @@ ${MOUNDS.map(([x, z, h, rx, rz, a]) => `      d = p - vec2(${x.toFixed(3)}, ${z.
 <script>
 /* ---------- the dive, one stop at a time. A scroll, a swipe or an arrow key moves to the next stop (or back up): the camera
    glides down to that depth and the anchor drops after it through the water. There everything holds still, with that
-   stop's card showing, until you move on. After the reviews the camera follows a fish through the reef to the portfolio's floating screens (c), then
-   comes back for the landing; from the seabed it is flung up to the boat at the surface for the quote form (s). The 3D
+   stop's card showing, until you move on. After the pricing the camera follows a fish through the reef to the portfolio's floating screens (c), then
+   comes back for the reviews and the landing; from the seabed it is flung up to the boat at the surface for the quote form (s). The 3D
    scene asks here, every frame, how far down it should be, how far over and how far up. ---------- */
 (() => {
   const root = document.documentElement, A11Y = window.__a11y;
   const cards = [...document.querySelectorAll('.stop .card')], scs = cards.map(c => c.querySelector('.sc'));
   const up = document.getElementById('stepUp'), dn = document.getElementById('stepDn'), live = document.getElementById('live');
-  const P = [0, 0.27, 0.53, 0.79, 0.79, 1, 1];     /* the logo, the two services, the reviews, the portfolio (same depth), the seabed, the boat (0 top, 1 bottom) */
-  const C = [0, 0, 0, 0, 1, 0, 0];               /* 1: out behind the reef, at the floating screens */
-  const S = [0, 0, 0, 0, 0, 0, 1];               /* 1: up top, on the boat, with the quote form */
-  const CARD = [-1, 0, 1, 2, 3, 4, 5], LAST = P.length - 1, DEPTH = 48, DEMOS = 4;
+  const P = [0, 0.27, 0.53, 0.79, 0.79, 0.88, 1, 1];     /* the logo, the two services, the pricing, the portfolio (same depth), the reviews, the seabed, the boat (0 top, 1 bottom) */
+  const C = [0, 0, 0, 0, 1, 0, 0, 0];               /* 1: out behind the reef, at the floating screens */
+  const S = [0, 0, 0, 0, 0, 0, 0, 1];               /* 1: up top, on the boat, with the quote form */
+  const CARD = [-1, 0, 1, 2, 3, 4, 5, 6], LAST = P.length - 1, DEPTH = 48, DEMOS = 4;
   const navEl = document.getElementById('demoNav'), demoNav = on => { if (navEl) navEl.inert = !on; };
   let cur = 0, locked = false, endT = -1e9, shown = -1, timer = 0, vtimer = 0;
   const now = () => performance.now();
